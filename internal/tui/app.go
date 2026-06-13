@@ -13,6 +13,8 @@ import (
 	"github.com/charmbracelet/lipgloss"
 
 	"github.com/lucasfrederico/pgcraft/internal/db"
+	"github.com/noneymous/go-sqlfmt/sqlfmt"
+	"github.com/noneymous/go-sqlfmt/sqlfmt/formatters"
 )
 
 // App é o modelo raiz Bubble Tea.
@@ -308,6 +310,19 @@ func (a *App) handleEditorKey(msg tea.KeyMsg) (tea.Model, tea.Cmd) {
 		a.queryRunning = true
 		a.statusMsg = "running query..."
 		return a, execQueryCmd(a.client, sql)
+	case "ctrl+k":
+		var cmd tea.Cmd
+		query := a.editor.ta.Value()
+		formattedQuery, err := sqlfmt.Format(query, formatters.DefaultOptions())
+		if err != nil {
+			a.statusMsg = fmt.Sprintf("can't format query: %v\n", err)
+		}
+
+		a.editor.ta.SetValue(formattedQuery)
+		a.editor.ta, cmd = a.editor.ta.Update(msg)
+		a.statusMsg = "query formatted"
+
+		return a, cmd
 	default:
 		var cmd tea.Cmd
 		a.editor.ta, cmd = a.editor.ta.Update(msg)

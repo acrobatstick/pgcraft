@@ -55,7 +55,8 @@ func (e *editor) View() string {
 		Padding(0, 1)
 
 	title := panelTitleStyle.Render("SQL Editor") +
-		mutedStyle.Render("   [Ctrl+J] execute   [Esc] cancel")
+		mutedStyle.Render("   [Ctrl+J] execute   [Ctrl+K] format query") +
+		mutedStyle.Render("   [Esc] cancel")
 
 	return style.Render(title + "\n" + e.ta.View())
 }
