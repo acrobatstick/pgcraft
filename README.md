@@ -148,6 +148,7 @@ DATABASE_URL="postgres://localhost/mydb" ./pgcraft
 | `Esc` | close filter / cancel |
 | `s` | open SQL editor |
 | `Ctrl+J` | execute SQL |
+| `Ctrl+K` | format SQL query |
 | `e` | `EXPLAIN` selected table |
 | `T` | `pg_stat_user_tables` for selected table |
 | `A` | `pg_stat_activity` (live sessions) |
